@@ -31,6 +31,16 @@ configs:
     # the cluster. Chart parameter configs.params."server.insecure".
     server.insecure: true
 
+controller:
+  env:
+    # The application controller re-lists its cluster cache every 24 h by default and relies
+    # on watches in between. Twice (on a kind run and on a GitHub runner) a missed update kept
+    # Kubescape's PersistentVolumeClaim and a CRD "Progressing" in the cache while the live
+    # objects were Bound and Established, and the Application with them. A re-list every ten
+    # minutes bounds that to minutes; at this cluster size it costs nothing noticeable.
+    - name: ARGOCD_CLUSTER_CACHE_RESYNC_DURATION
+      value: 10m
+
 # No SSO in this reference platform: the local admin account is enough and Dex would add a
 # component that has nothing to teach here.
 dex:

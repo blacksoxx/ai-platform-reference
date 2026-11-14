@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#121d36"/></linearGradient></defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<text x="64" y="118" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="54" font-weight="800" fill="#e5e7eb" text-anchor="start">ai-platform-reference</text>
+<text x="64" y="162" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="normal" fill="#94a3b8" text-anchor="start">A GitOps-managed Kubernetes platform for AI workloads</text>
+<text x="64" y="196" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="normal" fill="#94a3b8" text-anchor="start">NVIDIA and AMD GPUs · arm64 and amd64 · one cluster · every claim proven by an end-to-end test</text>
+<rect x="64" y="240" width="368" height="118" rx="14" fill="#131c2e" stroke="#263347"/>
+<rect x="64" y="256" width="5" height="86" rx="2.5" fill="#818cf8"/>
+<text x="88" y="284" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#818cf8" text-anchor="start">GitOps</text>
+<text x="88" y="314" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">Argo CD · app of apps · sync waves</text>
+<rect x="456" y="240" width="368" height="118" rx="14" fill="#131c2e" stroke="#263347"/>
+<rect x="456" y="256" width="5" height="86" rx="2.5" fill="#22d3ee"/>
+<text x="480" y="284" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#22d3ee" text-anchor="start">Network</text>
+<text x="480" y="314" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">Cilium · Gateway API · Hubble</text>
+<text x="480" y="336" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">kube-proxy-free</text>
+<rect x="848" y="240" width="368" height="118" rx="14" fill="#131c2e" stroke="#263347"/>
+<rect x="848" y="256" width="5" height="86" rx="2.5" fill="#34d399"/>
+<text x="872" y="284" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#34d399" text-anchor="start">Security</text>
+<text x="872" y="314" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">Vault · Kyverno CEL · cosign</text>
+<text x="872" y="336" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">Trivy · Kubescape · Falco</text>
+<rect x="64" y="382" width="368" height="118" rx="14" fill="#131c2e" stroke="#263347"/>
+<rect x="64" y="398" width="5" height="86" rx="2.5" fill="#fbbf24"/>
+<text x="88" y="426" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#fbbf24" text-anchor="start">Scheduling</text>
+<text x="88" y="456" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">KAI queues · vCluster per team</text>
+<rect x="456" y="382" width="368" height="118" rx="14" fill="#131c2e" stroke="#263347"/>
+<rect x="456" y="398" width="5" height="86" rx="2.5" fill="#a78bfa"/>
+<text x="480" y="426" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#a78bfa" text-anchor="start">Inference</text>
+<text x="480" y="456" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">vLLM NVIDIA · llama.cpp ROCm · one Service</text>
+<rect x="848" y="382" width="368" height="118" rx="14" fill="#131c2e" stroke="#263347"/>
+<rect x="848" y="398" width="5" height="86" rx="2.5" fill="#fb7185"/>
+<text x="872" y="426" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#fb7185" text-anchor="start">Observability</text>
+<text x="872" y="456" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">Prometheus · Grafana · Alertmanager</text>
+<text x="872" y="478" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-weight="normal" fill="#e5e7eb" text-anchor="start">OTel</text>
+<rect x="64" y="536" width="1152" height="1" fill="#263347"/>
+<text x="64" y="576" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#94a3b8" text-anchor="start">ci: kind + simulated GPUs, runs on a laptop or a GitHub runner  ·  lab: RKE2 on DGX Spark (arm64) and Ryzen AI Max+ (amd64)</text>
+<text x="64" y="604" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="normal" fill="#94a3b8" text-anchor="start">13 proofs · 24 components · Apache-2.0</text>
+<text x="1216" y="604" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#60a5fa" text-anchor="end">github.com/blacksoxx/ai-platform-reference</text>
+</svg>
