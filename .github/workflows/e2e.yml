@@ -69,3 +69,13 @@ jobs:
           kubectl get applications.argoproj.io -n argocd || true
           kubectl get pods -A | grep -vE 'Running|Completed' || true
           kubectl get events -A --sort-by=.lastTimestamp | tail -40 || true
+          uname -r
+          for app in $(kubectl get applications.argoproj.io -n argocd -o jsonpath='{range .items[?(@.status.health.status!="Healthy")]}{.metadata.name}{" "}{end}'); do
+            echo "== $app: resources not Healthy"
+            kubectl -n argocd get application "$app" -o jsonpath='{range .status.resources[?(@.health.status!="Healthy")]}{.kind}/{.namespace}/{.name}={.health.status} {.health.message}{"\n"}{end}' || true
+          done
+          for p in $(kubectl get pods -A --no-headers | awk '$4 ~ /CrashLoop|Error/ {print $1"/"$2}'); do
+            echo "== logs $p"
+            kubectl -n "${p%%/*}" logs "${p#*/}" --all-containers --tail=40 --prefix || true
+            kubectl -n "${p%%/*}" logs "${p#*/}" --all-containers --previous --tail=40 --prefix || true
+          done
