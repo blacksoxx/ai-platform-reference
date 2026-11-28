@@ -78,6 +78,7 @@ jobs:
           uname -r
           for app in $(kubectl get applications.argoproj.io -n argocd -o jsonpath='{range .items[?(@.status.health.status!="Healthy")]}{.metadata.name}{" "}{end}'); do
             echo "== $app: resources not Healthy"
+            kubectl -n argocd get application "$app" -o jsonpath='{.status.health.message}{"\n"}{.status.operationState.message}{"\n"}' || true
             kubectl -n argocd get application "$app" -o jsonpath='{range .status.resources[?(@.health.status!="Healthy")]}{.kind}/{.namespace}/{.name}={.health.status} {.health.message}{"\n"}{end}' || true
           done
           for p in $(kubectl get pods -A --no-headers | awk '$4 ~ /CrashLoop|Error/ {print $1"/"$2}'); do

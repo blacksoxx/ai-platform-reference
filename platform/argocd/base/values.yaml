@@ -26,6 +26,19 @@ configs:
         end
       end
       return hs
+    # Kubescape's Argo CD guide (hub.armosec.io/docs/argocd, "Exclude kubescape.io
+    # CustomResourceDefinitions"): "Argo CD periodically pulls all resources from the clusters,
+    # which could create some load to the api-server and our storage component", so the group its
+    # storage serves is excluded. Those objects are scan results, never in Git. Without this, a full
+    # posture scan (hundreds of summaries) stalled the controller's cache and kept the kubescape
+    # Application "Progressing". The chart appends this to its own default exclusions.
+    resourceExclusionsAdditional:
+      - apiGroups:
+          - spdx.softwarecomposition.kubescape.io
+        kinds:
+          - "*"
+        clusters:
+          - "*"
   params:
     # TLS terminates at the Gateway in front of Argo CD; the server speaks plain HTTP inside
     # the cluster. Chart parameter configs.params."server.insecure".
