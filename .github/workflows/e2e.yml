@@ -55,6 +55,12 @@ jobs:
             | sudo tar -xz -C /usr/local/bin cilium
           kind version; kubectl version --client; kustomize version; cilium version --client; helm version --short
 
+      - name: Raise inotify limits for the kind nodes
+        # kind's known-issues page: "Pod errors due to too many open files ... increase the inotify
+        # resource limits". The runner's default of 128 instances is shared by every container on
+        # three nodes; Falco then fails with "could not initialize inotify handler".
+        run: sudo sysctl -w fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288
+
       - name: Bootstrap the ci environment
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # read access while the repository is private

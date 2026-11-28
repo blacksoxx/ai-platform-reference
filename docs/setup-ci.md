@@ -18,6 +18,13 @@ inference model is downloaded), then the proofs.
 
 For `make lint` also: kubeconform 0.8.0, yamllint 1.38.0, kyverno CLI 1.19.2.
 
+On a Linux host, raise the inotify limits first (kind's known issues, "too many open files");
+the bootstrap stops with this command if they are too low:
+
+```sh
+sudo sysctl -w fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288
+```
+
 ## Bring it up
 
 ```sh

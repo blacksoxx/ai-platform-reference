@@ -19,6 +19,14 @@ KIND_SUBNET=${KIND_SUBNET:-172.18.0.0/16}  # platform/cilium takes LoadBalancer 
 # Keep in sync with configs.cm."kustomize.buildOptions" in platform/argocd/base/values.yaml.
 KUSTOMIZE_FLAGS="--enable-helm --load-restrictor LoadRestrictionsNone"
 
+# kind known issues, "Pod errors due to too many open files": on Linux hosts the inotify limits
+# must be raised for a multi-node cluster this size (Falco and worker joins fail otherwise).
+if [ -r /proc/sys/fs/inotify/max_user_instances ] && [ "$(cat /proc/sys/fs/inotify/max_user_instances)" -lt 512 ]; then
+  echo "fs.inotify.max_user_instances is $(cat /proc/sys/fs/inotify/max_user_instances); raise it first:"
+  echo "  sudo sysctl -w fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288"
+  exit 1
+fi
+
 echo "== 1. kind cluster $CLUSTER on Docker network $KIND_NETWORK ($KIND_SUBNET)"
 # The cluster gets its own Docker network with a fixed subnet, so the LoadBalancer IP pool
 # committed in platform/cilium is valid on every machine and never collides with other kind
